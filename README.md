@@ -1,101 +1,101 @@
 # L10n Translator (CLI)
 
-Ein kleines Dart-Kommandozeilenwerkzeug, das Übersetzungen für ARB-Dateien (Flutter/Intl) via OpenAI erzeugt und als
-eigene ARB-Dateien pro Zielsprache abspeichert.
+A small Dart command-line tool that generates translations for ARB files (Flutter/Intl) via OpenAI and saves them as
+separate ARB files per target language.
 
 ## Features
 
-- Liest ein Template-ARB aus einem konfigurierten Verzeichnis.
-- Übersetzt nur die eigentlichen String-Werte (keine `@`-Metadaten).
-- Bewahrt ICU-Platzhalter wie `{count}`, `{name}`, `{total}` exakt.
-- Schreibt pro Ziel-Locale eine eigene ARB-Datei.
-- Optionaler Dry-Run, gezielte Auswahl von Locales, wählbares OpenAI-Modell.
+- Reads a template ARB from a configured directory.
+- Translates only the actual string values (no `@` metadata).
+- Preserves ICU placeholders like `{count}`, `{name}`, `{total}` exactly.
+- Writes a separate ARB file per target locale.
+- Optional dry run, targeted locale selection, selectable OpenAI model.
 
-## Voraussetzungen
+## Prerequisites
 
-- Dart SDK installiert (2.19+ empfohlen).
-- OpenAI API Key als Umgebungsvariable:
+- Dart SDK installed (2.19+ recommended).
+- OpenAI API key as environment variable:
     - macOS/Linux: `export OPENAI_API_KEY="sk-..."`
     - Windows (PowerShell): `$Env:OPENAI_API_KEY="sk-..."`
-- ARB-Template-Datei mit gültigem JSON.
+- ARB template file with valid JSON.
 
 ## Installation
 
-- Abhängigkeiten auflösen:
+- Resolve dependencies:
     - `dart pub get`
-- Optional: Binärdatei bauen:
+- Optional: Build binary:
     - `dart compile exe bin/<entrypoint>.dart -o build/l10n-translator`
 
-Hinweis: Der Einstiegspunkt liegt im `bin/`-Verzeichnis. Ersetze `<entrypoint>.dart` durch den tatsächlichen Dateinamen.
+Note: The entry point is located in the `bin/` directory. Replace `<entrypoint>.dart` with the actual file name.
 
-## Konfiguration (l10n.yaml)
+## Configuration (l10n.yaml)
 
-Lege eine `l10n.yaml` im Projekt an, zum Beispiel:
+Create an `l10n.yaml` in the project, for example:
 
 ```yaml```
-yaml arb-dir: lib/l10n # Verzeichnis mit ARB-Dateien template-arb-file: app_de.arb # Template-ARB (Quellsprache)
-output-localization-file: app_localizations.dart # wird hier nicht geändert, aber häufig in Flutter-Setups vorhanden
-locales: en, fr, es # Zielsprachen (Komma-getrennt)
+yaml arb-dir: lib/l10n # Directory with ARB files template-arb-file: app_de.arb # Template ARB (source language)
+output-localization-file: app_localizations.dart # not modified here, but commonly present in Flutter setups
+locales: en, fr, es # Target languages (comma-separated)
 
-- `arb-dir`: Ordner mit den ARB-Dateien.
-- `template-arb-file`: Das Quell-Template (z. B. `app_de.arb`).
-- `output-localization-file`: Wird von diesem Tool nicht beschrieben, bleibt aber für Flutter-Tooling üblich.
-- `locales`: Liste der Ziel-Locales als kommagetrennter String. Kann per CLI überschrieben werden.
+- `arb-dir`: Folder containing the ARB files.
+- `template-arb-file`: The source template (e.g. `app_de.arb`).
+- `output-localization-file`: Not written by this tool, but commonly used by Flutter tooling.
+- `locales`: List of target locales as a comma-separated string. Can be overridden via CLI.
 
-## ARB-Anforderungen
+## ARB Requirements
 
-- Übersetzbare Einträge sind reine String-Werte. ARB-Metadaten wie Schlüssel, die mit `@` beginnen, werden nicht
-  übersetzt.
-- Platzhalter im ICU-Format (z. B. `{name}`, `{count}`) müssen im Template korrekt enthalten sein und werden 1:1
-  übernommen.
-- Emojis, Auslassungspunkte (…) sowie Zeilenumbrüche (`\n`) bleiben erhalten.
+- Translatable entries are plain string values. ARB metadata such as keys starting with `@` are not
+  translated.
+- Placeholders in ICU format (e.g. `{name}`, `{count}`) must be correctly present in the template and are carried over
+  as-is.
+- Emojis, ellipsis characters (...) and line breaks (`\n`) are preserved.
 
-## Verwendung
+## Usage
 
-Allgemein:
+General:
 
-- `dart run bin/<entrypoint>.dart [Optionen]`
+- `dart run bin/<entrypoint>.dart [options]`
 
-Optionen:
+Options:
 
-- `-c, --config <pfad>`: Pfad zu `l10n.yaml` (Standard: `l10n.yaml`)
-- `--source-locale <code>`: Quellsprache des Templates (Standard: `de`)
-- `--model <name>`: OpenAI-Modell (Standard: `gpt-4o-mini`)
-- `--dry-run`: Nichts schreiben, nur anzeigen
-- `--only <locale>`: Nur diese Ziel-Locales übersetzen; kann mehrfach angegeben werden (überschreibt `locales` aus
+- `-c, --config <path>`: Path to `l10n.yaml` (default: `l10n.yaml`)
+- `--source-locale <code>`: Source language of the template (default: `de`)
+- `--model <name>`: OpenAI model (default: `gpt-4o-mini`)
+- `--dry-run`: Write nothing, only display
+- `--only <locale>`: Translate only these target locales; can be specified multiple times (overrides `locales` from
   `l10n.yaml`)
 
-Beispiele:
+Examples:
 
-- Standardlauf mit `l10n.yaml`:
+- Standard run with `l10n.yaml`:
     - `dart run bin/<entrypoint>.dart`
-- Nur Englisch und Französisch:
+- English and French only:
     - `dart run bin/<entrypoint>.dart --only en --only fr`
-- Dry-Run (zeigt, was geschrieben würde):
+- Dry run (shows what would be written):
     - `dart run bin/<entrypoint>.dart --dry-run`
-- Abweichende Config-Datei und Modell:
+- Different config file and model:
     - `dart run bin/<entrypoint>.dart -c config/l10n.yaml --model gpt-4o-mini`
 
-## Ausgabe
+## Output
 
-- Für jede Ziel-Locale wird aus dem Template-Dateinamen ein entsprechender Zielname abgeleitet, z. B.:
-    - Template `app_de.arb` → Ziel `app_en.arb`, `app_fr.arb`, …
-- Das Feld `@@locale` wird im Ergebnis auf die Ziel-Locale gesetzt.
-- Bei `--dry-run` werden keine Dateien geschrieben.
+- For each target locale, a corresponding target name is derived from the template file name, e.g.:
+    - Template `app_de.arb` -> Target `app_en.arb`, `app_fr.arb`, ...
+- The `@@locale` field is set to the target locale in the result.
+- With `--dry-run`, no files are written.
 
-## Fehlersuche
+## Troubleshooting
 
-- "Fehlende Umgebungsvariable OPENAI_API_KEY.": Setze den API Key in deiner Shell-Umgebung.
-- "l10n.yaml nicht gefunden" oder "ARB-Verzeichnis nicht gefunden": Pfade in `--config` und `l10n.yaml` prüfen.
-- HTTP-Fehler von OpenAI (4xx/5xx): API Key, Modellname, Kontingent/Rate-Limits, Netzwerk prüfen.
-- "Platzhalter-Mismatch": Stelle sicher, dass Platzhalter in allen Strings korrekt sind und in der Übersetzung nicht
-  verändert werden.
+- "Missing environment variable OPENAI_API_KEY.": Set the API key in your shell environment.
+- "l10n.yaml not found" or "ARB directory not found": Check paths in `--config` and `l10n.yaml`.
+- HTTP errors from OpenAI (4xx/5xx): Check API key, model name, quota/rate limits, network.
+- "Placeholder mismatch": Ensure that placeholders in all strings are correct and are not
+  altered in the translation.
 
-## Hinweise zu Datenschutz und Kosten
+## Notes on Privacy and Costs
 
-- Inhalte der ARB-Strings werden an die OpenAI-API gesendet. Prüfe interne Richtlinien und entferne sensible Daten.
-- Je nach Modell und Datenmenge können Kosten entstehen.
+- Contents of ARB strings are sent to the OpenAI API. Check internal policies and remove sensitive data.
+- Costs may apply depending on the model and data volume.
 
-## Lizenz
+## License
 
 MIT
