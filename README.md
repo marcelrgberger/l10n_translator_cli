@@ -70,7 +70,7 @@ Options:
 
 - `-c, --config <path>`: Path to `l10n.yaml` (default: `l10n.yaml`)
 - `--source-locale <code>`: Source language of the template (default: `de`)
-- `--model <name>`: OpenAI model (default: `gpt-6.2-sol`)
+- `--model <name>`: OpenAI model (default: `gpt-6-luna`)
 - `--dry-run`: Write nothing, only display
 - `--only <locale>`: Translate only these target locales; can be specified multiple times (overrides `locales` from
   `l10n.yaml`)
@@ -88,17 +88,13 @@ Examples:
 
 ## Default model
 
-Version 1.1.0 uses `gpt-6.2-sol` for ARB localization. It is the current balanced
-model recommended for most API workflows in the
-[OpenAI model selection guide](https://developers.openai.com/api/docs/guides/model-selection).
-This choice balances multilingual capabilities, instruction following and cost;
-it has not been validated by a comparative translation benchmark for this package.
+Since version 1.2.0 the default model is `gpt-6-luna`, OpenAI's most efficient model for focused, high-volume
+tasks ([model page](https://developers.openai.com/api/docs/models/gpt-6-luna)). In the maintainer's use it delivers
+the same translation quality as the previous default `gpt-6.2-sol` at a much better cost ratio: list prices are
+20 times lower for both input and output tokens.
 
-The existing Chat Completions JSON response format is retained. Requests omit
-`temperature` because GPT-6.2 Sol does not support it, following the
-[migration guide](https://developers.openai.com/api/docs/guides/latest-model?model=gpt-6.2-astra).
-Explicit `--model` overrides remain available and also use the model's default
-sampling settings.
+The Chat Completions JSON response format is retained. Requests omit `temperature`, so the model's default
+sampling settings apply. Explicit `--model` overrides remain available, for example `--model gpt-6.2-sol`.
 
 ## Output
 
@@ -121,10 +117,9 @@ sampling settings.
 - Costs may apply depending on the model and data volume.
 - `--dry-run` still sends translation requests to the API and incurs usage charges;
   it only prevents writing the resulting files.
-- At the time of this upgrade, GPT-6.2 Sol standard text pricing is $2 per million
-  input tokens and $10 per million output tokens for contexts up to 272K tokens.
-  Reasoning tokens also count toward billed output; check the current
-  [model pricing](https://developers.openai.com/api/docs/models/gpt-6.2-sol) before large runs.
+- At the time of this release, `gpt-6-luna` costs $0.10 per million input tokens and $0.50 per million output
+  tokens (previous default `gpt-6.2-sol`: $2 and $10). Reasoning tokens count toward billed output; check the
+  current [model pricing](https://developers.openai.com/api/docs/models/gpt-6-luna) before large runs.
 
 ## Releasing
 
