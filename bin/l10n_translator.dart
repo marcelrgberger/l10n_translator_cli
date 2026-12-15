@@ -6,7 +6,7 @@ import 'package:http/http.dart' as http;
 import 'package:path/path.dart' as p;
 import 'package:yaml/yaml.dart';
 
-const defaultTranslationModel = 'gpt-6-luna';
+const defaultTranslationModel = 'gpt-6.2-sol';
 
 /// ------------------------------
 /// Konfiguration & Hilfen

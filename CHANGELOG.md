@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.3.0 - 2026-12-15
+- Change the default translation model back to `gpt-6.2-sol`; `gpt-6-luna` remains available via `--model`.
+
 ## 1.2.1 - 2026-12-15
 - Rewrite README: flow diagram, option and configuration tables, actual CLI messages, costs and release process.
 - Document that `output-localization-file` is required in `l10n.yaml`.
