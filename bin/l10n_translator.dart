@@ -6,6 +6,8 @@ import 'package:http/http.dart' as http;
 import 'package:path/path.dart' as p;
 import 'package:yaml/yaml.dart';
 
+const defaultTranslationModel = 'gpt-6.2-sol';
+
 /// ------------------------------
 /// Konfiguration & Hilfen
 /// ------------------------------
@@ -150,11 +152,10 @@ Return only translated values; do not include commentary.
       'entries': entries,
     };
 
-    // Aktuelle, robuste OpenAI HTTP-API (Completions-ähnlicher JSON-Antwortmodus)
-    // Falls du ein anderes Modell willst, anpassen (z. B. "gpt-4o-mini").
     final uri = Uri.parse('https://api.openai.com/v1/chat/completions');
-    final chosenModel = model ?? 'gpt-4o-mini';
+    final chosenModel = model ?? defaultTranslationModel;
 
+    // Reasoning-Modelle unterstützen keinen festen Temperaturparameter.
     final body = jsonEncode({
       'model': chosenModel,
       'response_format': {'type': 'json_object'},
@@ -170,7 +171,6 @@ Return only translated values; do not include commentary.
           'content': jsonEncode(userPrompt),
         }
       ],
-      'temperature': 0.2,
     });
 
     final resp = await _client.post(
@@ -233,7 +233,8 @@ void main(List<String> args) async {
     ..addOption('source-locale',
         help: 'Quellsprache des Templates (z.B. de)', defaultsTo: 'de')
     ..addOption('model',
-        help: 'OpenAI-Modell (z.B. gpt-4o-mini)', defaultsTo: 'gpt-4o-mini')
+        help: 'OpenAI-Modell (z.B. $defaultTranslationModel)',
+        defaultsTo: defaultTranslationModel)
     ..addFlag('dry-run',
         help: 'Nur anzeigen, nichts schreiben', defaultsTo: false)
     ..addMultiOption('only',

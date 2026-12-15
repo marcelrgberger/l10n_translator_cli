@@ -1,10 +1,10 @@
 name: l10n_translator_cli
-description: CLI zum Übersetzen von ARB-Dateien mit OpenAI.
+description: Command-line tool that translates Flutter ARB localization files into multiple languages using the OpenAI API.
 homepage: https://github.com/marcelrgberger/l10n_translator_cli
 repository: https://github.com/marcelrgberger/l10n_translator_cli
 issue_tracker: https://github.com/marcelrgberger/l10n_translator_cli/issues
 license: MIT
-version: 1.0.0
+version: 1.1.0
 environment:
   sdk: ">=3.0.0 <4.0.0"
 
