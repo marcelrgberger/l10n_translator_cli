@@ -13,7 +13,7 @@ separate ARB files per target language.
 
 ## Prerequisites
 
-- Dart SDK installed (2.19+ recommended).
+- Dart SDK 3.0 or newer.
 - OpenAI API key as environment variable:
     - macOS/Linux: `export OPENAI_API_KEY="sk-..."`
     - Windows (PowerShell): `$Env:OPENAI_API_KEY="sk-..."`
@@ -21,21 +21,31 @@ separate ARB files per target language.
 
 ## Installation
 
-- Resolve dependencies:
-    - `dart pub get`
-- Optional: Build binary:
-    - `dart compile exe bin/<entrypoint>.dart -o build/l10n-translator`
+Install the CLI globally from [pub.dev](https://pub.dev/packages/l10n_translator_cli):
 
-Note: The entry point is located in the `bin/` directory. Replace `<entrypoint>.dart` with the actual file name.
+```sh
+dart pub global activate l10n_translator_cli
+```
+
+This provides the `l10n_translator` command. Make sure the pub cache `bin` directory is on your `PATH`.
+
+Alternatively, run it from a clone of this repository:
+
+```sh
+dart pub get
+dart run bin/l10n_translator.dart
+```
 
 ## Configuration (l10n.yaml)
 
 Create an `l10n.yaml` in the project, for example:
 
-```yaml```
-yaml arb-dir: lib/l10n # Directory with ARB files template-arb-file: app_de.arb # Template ARB (source language)
-output-localization-file: app_localizations.dart # not modified here, but commonly present in Flutter setups
-locales: en, fr, es # Target languages (comma-separated)
+```yaml
+arb-dir: lib/l10n                                 # Directory with ARB files
+template-arb-file: app_de.arb                     # Template ARB (source language)
+output-localization-file: app_localizations.dart  # Not modified by this tool
+locales: en, fr, es                               # Target languages (comma-separated)
+```
 
 - `arb-dir`: Folder containing the ARB files.
 - `template-arb-file`: The source template (e.g. `app_de.arb`).
@@ -54,7 +64,7 @@ locales: en, fr, es # Target languages (comma-separated)
 
 General:
 
-- `dart run bin/<entrypoint>.dart [options]`
+- `l10n_translator [options]`
 
 Options:
 
@@ -68,13 +78,13 @@ Options:
 Examples:
 
 - Standard run with `l10n.yaml`:
-    - `dart run bin/<entrypoint>.dart`
+    - `l10n_translator`
 - English and French only:
-    - `dart run bin/<entrypoint>.dart --only en --only fr`
+    - `l10n_translator --only en --only fr`
 - Dry run (shows what would be written):
-    - `dart run bin/<entrypoint>.dart --dry-run`
+    - `l10n_translator --dry-run`
 - Different config file and model:
-    - `dart run bin/<entrypoint>.dart -c config/l10n.yaml --model gpt-6.2-sol`
+    - `l10n_translator -c config/l10n.yaml --model gpt-6.2-sol`
 
 ## Default model
 
@@ -115,6 +125,17 @@ sampling settings.
   input tokens and $10 per million output tokens for contexts up to 272K tokens.
   Reasoning tokens also count toward billed output; check the current
   [model pricing](https://developers.openai.com/api/docs/models/gpt-6.2-sol) before large runs.
+
+## Releasing
+
+Publishing to pub.dev is automated with GitHub Actions (`.github/workflows/publish.yml`) using pub.dev
+automated publishing (OIDC, no stored secrets):
+
+1. Bump `version` in `pubspec.yaml` and add an entry to `CHANGELOG.md`.
+2. Commit and push to `main`.
+3. Tag and push: `git tag -a vX.Y.Z -m "Release X.Y.Z" && git push origin vX.Y.Z`
+
+The tag must match the version in `pubspec.yaml`.
 
 ## License
 
