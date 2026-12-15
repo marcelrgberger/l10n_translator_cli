@@ -1,3 +1,6 @@
+# Dart
+.dart_tool/
+
 # Maven
 target/
 pom.xml.tag
@@ -10,7 +13,6 @@ release.properties
 .project
 .classpath
 .settings/
-bin/
 
 # IntelliJ
 .idea
