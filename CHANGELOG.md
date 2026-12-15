@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.1 - 2026-12-15
+- Use an English package description.
+- Update README: installation from pub.dev, corrected configuration example and command name, release process.
+
 ## 1.1.0 - 2026-12-15
 - Upgrade the default translation model to `gpt-6.2-sol`; keep `--model` overrides.
 - Omit the fixed temperature parameter for compatibility with reasoning models.
