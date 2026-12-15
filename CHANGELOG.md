@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.0 - 2026-12-15
+- Upgrade the default translation model to `gpt-6.2-sol`; keep `--model` overrides.
+- Omit the fixed temperature parameter for compatibility with reasoning models.
+- Document model selection and clarify that dry runs still make paid API requests.
+
 ## 1.0.0 - 2025-08-22
 - First release of l10n_translator_cli.
 - Generates locale-specific ARB files from a template.

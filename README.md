@@ -60,7 +60,7 @@ Options:
 
 - `-c, --config <path>`: Path to `l10n.yaml` (default: `l10n.yaml`)
 - `--source-locale <code>`: Source language of the template (default: `de`)
-- `--model <name>`: OpenAI model (default: `gpt-4o-mini`)
+- `--model <name>`: OpenAI model (default: `gpt-6.2-sol`)
 - `--dry-run`: Write nothing, only display
 - `--only <locale>`: Translate only these target locales; can be specified multiple times (overrides `locales` from
   `l10n.yaml`)
@@ -74,7 +74,21 @@ Examples:
 - Dry run (shows what would be written):
     - `dart run bin/<entrypoint>.dart --dry-run`
 - Different config file and model:
-    - `dart run bin/<entrypoint>.dart -c config/l10n.yaml --model gpt-4o-mini`
+    - `dart run bin/<entrypoint>.dart -c config/l10n.yaml --model gpt-6.2-sol`
+
+## Default model
+
+Version 1.1.0 uses `gpt-6.2-sol` for ARB localization. It is the current balanced
+model recommended for most API workflows in the
+[OpenAI model selection guide](https://developers.openai.com/api/docs/guides/model-selection).
+This choice balances multilingual capabilities, instruction following and cost;
+it has not been validated by a comparative translation benchmark for this package.
+
+The existing Chat Completions JSON response format is retained. Requests omit
+`temperature` because GPT-6.2 Sol does not support it, following the
+[migration guide](https://developers.openai.com/api/docs/guides/latest-model?model=gpt-6.2-astra).
+Explicit `--model` overrides remain available and also use the model's default
+sampling settings.
 
 ## Output
 
@@ -95,6 +109,12 @@ Examples:
 
 - Contents of ARB strings are sent to the OpenAI API. Check internal policies and remove sensitive data.
 - Costs may apply depending on the model and data volume.
+- `--dry-run` still sends translation requests to the API and incurs usage charges;
+  it only prevents writing the resulting files.
+- At the time of this upgrade, GPT-6.2 Sol standard text pricing is $2 per million
+  input tokens and $10 per million output tokens for contexts up to 272K tokens.
+  Reasoning tokens also count toward billed output; check the current
+  [model pricing](https://developers.openai.com/api/docs/models/gpt-6.2-sol) before large runs.
 
 ## License
 
